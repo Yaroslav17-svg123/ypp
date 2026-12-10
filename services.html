@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги — ООО «Урайское УТТ»</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, Tahoma, sans-serif;
+            font-size: 13px;
+            color: #222222;
+            background-color: #ffffff;
+        }
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 18px 24px 12px 24px;
+        }
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #111111;
+        }
+        .snt-logo {
+            background-color: #d91c24;
+            color: #ffffff;
+            width: 52px;
+            height: 56px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 19px;
+            letter-spacing: 0.5px;
+            line-height: 1;
+        }
+        .snt-derrick {
+            width: 0;
+            height: 0;
+            border-left: 7px solid transparent;
+            border-right: 7px solid transparent;
+            border-bottom: 18px solid #ffffff;
+            margin-bottom: 4px;
+        }
+        .brand-titles {
+            display: flex;
+            flex-direction: column;
+        }
+        .brand-main {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            color: #111111;
+            line-height: 1.05;
+        }
+        .brand-sub {
+            font-size: 11px;
+            letter-spacing: 2.2px;
+            color: #444444;
+            margin-top: 3px;
+            text-transform: uppercase;
+        }
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 14px;
+        }
+        .company-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #111111;
+        }
+        .search-login-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .search-form {
+            display: flex;
+            align-items: center;
+            border: 1px solid #d0d0d0;
+            background: #ffffff;
+            height: 24px;
+            width: 210px;
+            padding: 0 6px;
+        }
+        .search-form input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 12px;
+            color: #333333;
+        }
+        .search-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #777777;
+            font-size: 13px;
+        }
+        .login-link {
+            font-size: 12px;
+            color: #333333;
+            text-decoration: none;
+        }
+        .login-link:hover {
+            text-decoration: underline;
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 24px 10px 24px;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid #cccccc;
+        }
+        .nav-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            list-style: none;
+        }
+        .nav-menu a {
+            font-size: 13px;
+            font-weight: 700;
+            color: #222222;
+            text-decoration: underline;
+        }
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #d91c24;
+        }
+        .subsidiaries-select {
+            border: 1px solid #b5b5b5;
+            background-color: #ffffff;
+            font-size: 12px;
+            color: #333333;
+            padding: 3px 6px;
+            width: 255px;
+            height: 24px;
+        }
+        .hero-banner {
+            width: 100%;
+            border-bottom: 1px solid #cccccc;
+            background-color: #e9ecef;
+        }
+        .hero-banner img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 460px;
+            object-fit: cover;
+        }
+        .info-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 16px 36px 22px 36px;
+            border-bottom: 1px solid #dcdcdc;
+            font-size: 12.5px;
+            line-height: 1.45;
+            color: #222222;
+        }
+        .info-left p {
+            margin-bottom: 4px;
+        }
+        .info-right ul {
+            list-style-type: disc;
+            padding-left: 16px;
+            margin-bottom: 4px;
+        }
+        .info-right li {
+            margin-bottom: 2px;
+        }
+        .more-link {
+            color: #222222;
+            text-decoration: underline;
+            font-size: 12.5px;
+        }
+        .more-link:hover {
+            color: #d91c24;
+        }
+        /* Внутренние страницы */
+        .page-content {
+            padding: 24px 36px 32px 36px;
+            border-bottom: 1px solid #dcdcdc;
+            line-height: 1.6;
+        }
+        .breadcrumbs {
+            font-size: 11.5px;
+            color: #666666;
+            margin-bottom: 14px;
+        }
+        .breadcrumbs a {
+            color: #222222;
+            text-decoration: underline;
+        }
+        .breadcrumbs a:hover {
+            color: #d91c24;
+        }
+        .page-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111111;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #d91c24;
+        }
+        .page-content h2 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #111111;
+            margin: 18px 0 8px 0;
+        }
+        .page-content p {
+            margin-bottom: 12px;
+        }
+        .page-content ul {
+            padding-left: 20px;
+            margin-bottom: 14px;
+        }
+        .page-content li {
+            margin-bottom: 6px;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 14px 0 18px 0;
+            font-size: 12.5px;
+        }
+        .data-table th,
+        .data-table td {
+            border: 1px solid #cccccc;
+            padding: 8px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .data-table th {
+            background-color: #f3f4f6;
+            font-weight: 700;
+            color: #111111;
+        }
+        .info-box {
+            background-color: #f8f9fa;
+            border-left: 3px solid #d91c24;
+            padding: 12px 16px;
+            margin: 14px 0;
+        }
+        .contact-form {
+            max-width: 480px;
+            margin-top: 12px;
+        }
+        .form-group {
+            margin-bottom: 10px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-size: 12px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid #b5b5b5;
+            padding: 6px 8px;
+            font-family: Arial, Tahoma, sans-serif;
+            font-size: 12.5px;
+        }
+        .btn-submit {
+            background-color: #d91c24;
+            color: #ffffff;
+            border: none;
+            padding: 7px 18px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-submit:hover {
+            background-color: #b7151c;
+        }
+        .form-status {
+            margin-top: 10px;
+            color: #155724;
+            font-weight: 700;
+            display: none;
+        }
+        .footer {
+            padding: 16px 24px 28px 24px;
+            display: flex;
+            justify-content: center;
+        }
+        .footer-inner {
+            display: flex;
+            gap: 36px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #333333;
+            flex-wrap: wrap;
+        }
+        .footer-col div {
+            margin-bottom: 2px;
+        }
+        .footer-red-link {
+            color: #c82333;
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .top-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .header-right {
+                align-items: flex-start;
+            }
+            .info-columns {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 16px 20px;
+            }
+            .page-content {
+                padding: 18px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="top-header">
+            <a href="index.html" class="brand-box">
+                <div class="snt-logo">
+                    <div class="snt-derrick"></div>
+                    <span>СНТ</span>
+                </div>
+                <div class="brand-titles">
+                    <span class="brand-main">СПЕЦНЕФТЕТРАНС</span>
+                    <span class="brand-sub">ТРАНСПОРТНАЯ КОМПАНИЯ</span>
+                </div>
+            </a>
+
+            <div class="header-right">
+                <div class="company-name">ООО «Урайское УТТ»</div>
+                <div class="search-login-row">
+                    <form class="search-form" onsubmit="event.preventDefault(); alert('Поиск выполнен по разделам сайта ООО «Урайское УТТ».');">
+                        <input type="text" placeholder="Поиск по сайту">
+                        <button type="submit" class="search-btn" title="Найти">&#128269;</button>
+                    </form>
+                    <a href="contacts.html" class="login-link">Вход</a>
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav-bar">
+            <ul class="nav-menu">
+                <li><a href="about.html">О компании</a></li>
+                <li><a href="services.html" class="active">Услуги</a></li>
+                
+                <li><a href="index.html#news">Новости</a></li>
+                <li><a href="vacancies.html">Вакансии</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="about.html#sport">Спортивная жизнь Общества</a></li>
+            </ul>
+
+            <select class="subsidiaries-select" onchange="if(this.value) window.location.href=this.value;">
+                <option value="">Сайты обществ АО «Спецнефтетранс»</option>
+                <option value="index.html">ООО «Урайское УТТ» (Главная)</option>
+                <option value="about.html">О компании — ООО «Урайское УТТ»</option>
+                <option value="services.html">Услуги — ООО «Урайское УТТ»</option>
+                <option value="vacancies.html">Вакансии — ООО «Урайское УТТ»</option>
+                <option value="contacts.html">Контакты — ООО «Урайское УТТ»</option>
+            </select>
+        </nav>
+        <main class="page-content">
+            <div class="breadcrumbs"><a href="index.html">Главная</a> / Услуги</div>
+            <h1 class="page-title">Услуги ООО «Урайское УТТ»</h1>
+
+            <p>ООО «Урайское УТТ» выполняет полный комплекс транспортных и технических работ для структурных подразделений ТПП «Урайнефтегаз», подрядных организаций и сторонних заказчиков.</p>
+
+            <h2>1. Транспортные услуги</h2>
+            <ul>
+                <li>Перевозка вахтовых бригад и персонала к местам проведения работ на месторождениях автобусами повышенной проходимости;</li>
+                <li>Перевозка крупногабаритных, тяжеловесных и длинномерных грузов седельными тягачами и тралами;</li>
+                <li>Доставка технологических жидкостей, нефтепродуктов и воды автоцистернами;</li>
+                <li>Обеспечение технологических процессов бортовым и самосвальным транспортом.</li>
+            </ul>
+
+            <h2>2. Услуги специальной и дорожно-строительной техники</h2>
+            <ul>
+                <li>Предоставление автомобильных кранов различной грузоподъемности, кранов-манипуляторов и автогидроподъемников;</li>
+                <li>Земляные и планировочные работы бульдозерами, экскаваторами и фронтальными погрузчиками;</li>
+                <li>Содержание и расчистка промысловых автодорог и кустовых площадок;</li>
+                <li>Работа агрегатов для ремонта и обслуживания нефтепромыслового оборудования.</li>
+            </ul>
+
+            <h2>3. Ремонт и обслуживание грузоподъемных механизмов</h2>
+            <ul>
+                <li>Плановое техническое обслуживание и текущий ремонт автомобильных кранов, автовышек и КМУ;</li>
+                <li>Диагностика узлов, гидравлических систем и приборов безопасности грузоподъемных машин;</li>
+                <li>Подготовка техники к техническому освидетельствованию.</li>
+            </ul>
+
+            <div class="info-box">
+                <strong>Заказ транспорта и заключение договоров:</strong><br>
+                Диспетчерская и договорной отдел: тел. <strong>+7 (34676) 35-7-67</strong>, факс <strong>+7 (34676) 35-7-78</strong>, e-mail: <a href="mailto:uutt@sntrans.ru" class="footer-red-link">uutt@sntrans.ru</a>.
+            </div>
+        </main>
+        <footer class="footer">
+            <div class="footer-inner">
+                <div class="footer-col">
+                    <div>ООО «Урайское УТТ»</div>
+                    <div><a href="contacts.html" class="footer-red-link">г. Урай, проезд 1, подъезд 29</a></div>
+                </div>
+                <div class="footer-col">
+                    <div>тел.: (34676) 35-7-67, факс: (34676) 35-7-78</div>
+                    <div>e-mail: <a href="mailto:uutt@sntrans.ru" class="footer-red-link">uutt@sntrans.ru</a></div>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
